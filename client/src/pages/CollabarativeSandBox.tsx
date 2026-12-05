@@ -36,6 +36,7 @@ interface Participant {
 }
 
 const CollaborativeSandBox: React.FC = () => {
+  // SandBox States
   const [output, setOutput] = useState<string>("");
   const [language, setLanguage] = useState<string>("javascript");
   const [code, setCode] = useState<string>("");
@@ -43,6 +44,8 @@ const CollaborativeSandBox: React.FC = () => {
   const [fontSize, setFontSize] = useState<string>("16");
   const [running, setRunning] = useState<boolean>(false);
   const [runTime, setRunTime] = useState<number>(0);
+
+  // For Checking If User is verified by checking its user Id from participants array in room
   const [isAllowed, setIsAllowed] = useState<boolean>(false);
   const [isInitializing, setIsInitializing] = useState<boolean>(true);
   const [room, setRoom] = useState<IRoom | undefined>(undefined);
@@ -715,6 +718,8 @@ const CollaborativeSandBox: React.FC = () => {
     updateVersionId({ versionId, roomId });
     setCurrentVersionId(versionId);
   }
+
+  console.log(comments && comments.length > 0 ? comments : "");
 
   return (
     <>
