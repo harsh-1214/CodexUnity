@@ -207,7 +207,16 @@ const CollaborativeSandBox: React.FC = () => {
 
     deltas.forEach((deltaObject) => {
       const diffs = deltaObject.diffs;
-      const patches = dmp.patch_make(diffs);
+      let patches: Array<typeof diff_match_patch.patch_obj>;
+
+      if (typeof diffs === "string") {
+        patches = dmp.patch_fromText(diffs);
+      } else if (Array.isArray(diffs)) {
+        patches = dmp.patch_make(diffs);
+      } else {
+        return;
+      }
+
       const [patchedContent] = dmp.patch_apply(patches, content);
       content = patchedContent;
     });
@@ -294,11 +303,11 @@ const CollaborativeSandBox: React.FC = () => {
     return () => clearInterval(intervalId);
   }, [roomId,debouncedCode.current,language]);
 
-  const calculateDiffs = (previousContent: string, currentContent: string) => {
+  const calculateDiffs = (previousContent: string, currentContent: string): string => {
     const dmp = new diff_match_patch();
     const diffs = dmp.diff_main(previousContent, currentContent);
     dmp.diff_cleanupEfficiency(diffs);
-    return diffs;
+    return dmp.patch_toText(dmp.patch_make(diffs));
   };
 
   useEffect(() => {
@@ -317,9 +326,11 @@ const CollaborativeSandBox: React.FC = () => {
         debouncedCode.current ?? "",
       );
 
+      if (!diffs) return;
+
       // Save Deltas in IndexedDb If they are offline
       if (!isOnline) {
-        if (!db || !diffs) return;
+        if (!db) return;
 
         const transaction = db.transaction(["documents"], "readwrite");
         const store = transaction.objectStore("documents");

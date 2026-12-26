@@ -52,7 +52,7 @@ export interface CommentWithReplies extends CommentInterface{
 }
 
 export interface DeltaInterface {
-  diffs: Diff[];
+  diffs: string | Diff[];
   _id : string
   createdAt : Date;
   versionId: string;

@@ -1,7 +1,7 @@
 import mongoose, { ObjectId } from "mongoose";
 
 export interface DeltaInterface {
-  diffs?: Diff[];
+  diffs?: string | Diff[];
   versionId: ObjectId;
   roomId: ObjectId;
 }
@@ -19,7 +19,7 @@ const deltaSchema = new mongoose.Schema<DeltaInterface>(
       type: mongoose.Types.ObjectId,
       ref: "Room",
     },
-    diffs: { type: Array<Diff>, required: true },
+    diffs: { type: mongoose.Schema.Types.Mixed, required: true },
   },
   { timestamps: true }
 );

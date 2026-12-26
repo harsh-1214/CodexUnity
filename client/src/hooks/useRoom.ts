@@ -87,7 +87,7 @@ const useRoomService = () => {
         }
     }
 
-    const createDelta = async({roomId,versionId,diffs} : {roomId : string,versionId : string,diffs : Diff[] }) => {
+    const createDelta = async({roomId,versionId,diffs} : {roomId : string,versionId : string,diffs : string | Diff[] }) => {
         try {
             console.log(roomId,versionId,diffs);
             const {data} = await api.post('/room/create-delta',{roomId,versionId,diffs});
