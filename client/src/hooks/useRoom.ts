@@ -11,6 +11,8 @@ const useRoomService = () => {
             throw new Error(error.response?.data.message || 'Something went wrong');
         }
     };
+
+
     const joinRoom = async ({ name, password, userId,userName }: { name: string, password: string, userId: string,userName:string }) => {
         try {
             const { data } = await api.post(`room/join`, { name, password, userId,userName});
@@ -47,7 +49,6 @@ const useRoomService = () => {
         }
     }
 
-    // 
 
     const postCommentOrReplies = async({userId, comment, selected_range, roomId,parent_id,selected_text} : {
         userId : string,
